@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - IFFCO Kisan Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .page-header {
+      background-color: var(--bg-card);
+      padding: 6rem 5% 4rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .page-header h1 { font-size: 3rem; margin-bottom: 1rem; }
+    .page-header p { font-size: 1.2rem; max-width: 700px; margin: 0 auto; }
+    
+    .content-section {
+      padding: 5rem 5%;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .value-card {
+      background: var(--bg-card);
+      padding: 2rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+    .value-card i {
+      font-size: 2rem;
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <i class="fa-solid fa-leaf"></i>
+      IFFCO <span>Kisan Portal</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-btns" style="display: flex; gap: 1rem;">
+      <a href="login.html" class="btn btn-accent">Login</a>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <h1>Bridging Technology & Agriculture</h1>
+      <p>We are dedicated to providing farmers with scientific, actionable data to improve crop yields and soil health.</p>
+    </div>
+  </header>
+
+  <section class="content-section">
+    <div class="container" style="max-width: 800px; text-align: center; margin: 0 auto;">
+      <h2>Our Mission</h2>
+      <p class="mb-1">To revolutionize farming practices by integrating laboratory-grade soil analysis with automated, accessible technology. We believe every farmer deserves access to the knowledge required to maximize their land's potential sustainably.</p>
+      <p>By automating fertilizer and crop recommendations, we eliminate guesswork and prevent the overuse of chemicals, protecting the environment for future generations.</p>
+    </div>
+  </section>
+
+  <section class="content-section" style="background-color: var(--bg-card); border-top: 1px solid var(--border-color);">
+    <div class="container">
+      <h2 class="text-center" style="margin-bottom: 3rem;">Core Values</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+        <div class="value-card">
+          <i class="fa-solid fa-earth-americas"></i>
+          <h3>Sustainability</h3>
+          <p>Promoting balanced fertilizer usage to protect long-term soil fertility and reduce environmental runoff.</p>
+        </div>
+        <div class="value-card">
+          <i class="fa-solid fa-microchip"></i>
+          <h3>Innovation</h3>
+          <p>Leveraging modern web technologies and rule-based engines to deliver instant, accurate agronomic advice.</p>
+        </div>
+        <div class="value-card">
+          <i class="fa-solid fa-handshake-angle"></i>
+          <h3>Empowerment</h3>
+          <p>Giving farmers the data they need to make independent, profitable decisions for their crops.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <i class="fa-solid fa-leaf"></i> IFFCO <span>Kisan Portal</span>
+        </div>
+        <p>Empowering farmers through technology, scientific data, and sustainable agricultural practices.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Support</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 IFFCO Kisan Portal System. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Dashboard - IFFCO</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo-area">
+        <h2 class="logo"><i class="fa-solid fa-leaf"></i> IFFCO</h2>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-left: 2rem;">Farmer Portal</p>
+      </div>
+      <nav class="nav-menu">
+        <a href="farmer-dashboard.html" class="active"><i class="fa-solid fa-house"></i> Dashboard</a>
+        <a href="soil-sample.html"><i class="fa-solid fa-flask"></i> Request Test</a>
+      </nav>
+      <div class="logout-btn" id="logoutBtn">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="dashboard-header">
+        <div>
+          <h1 id="welcomeText">Welcome, Farmer</h1>
+          <p class="text-muted">Here is the overview of your farm.</p>
+        </div>
+      </header>
+
+      <div class="card-grid">
+        <!-- Profile Card -->
+        <div class="card stat-card" style="grid-column: span 2;">
+          <div>
+            <p>Your Farm Profile</p>
+            <h3 id="farmLocation">--</h3>
+            <p style="margin-top:0.5rem; color:var(--text-light)">Land: <span id="farmLand" style="color:var(--text-main)">--</span> Acres | Primary Crop: <span id="farmCrop" style="color:var(--text-main)">--</span></p>
+          </div>
+          <div class="stat-icon green">
+            <i class="fa-solid fa-map-location-dot"></i>
+          </div>
+        </div>
+        
+        <!-- Weather Widget Demo -->
+        <div class="weather-widget">
+          <div class="weather-info">
+            <h2>28°C</h2>
+            <p>Sunny, Humidity 45%</p>
+            <p style="font-size:0.85rem; margin-top:0.5rem;">Rain Chance: 10%</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Reports -->
+      <div class="table-container">
+        <div class="table-header">
+          <h2>Soil Reports & Samples</h2>
+          <button class="btn btn-accent" onclick="loadFarmerData()" style="padding: 0.5rem 1rem; border-radius: var(--radius-md);"><i class="fa-solid fa-rotate-right"></i> Refresh</button>
+        </div>
+        <table id="reportsTable">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Sample ID</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="reportsTableBody">
+            <tr><td colspan="4" class="text-center" style="padding: 3rem;">
+              <div class="spinner"></div>
+            </td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      checkAuth('farmer');
+      loadFarmerData();
+    });
+  </script>
+</body>
+</html>

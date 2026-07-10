@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IFFCO Kisan Portal - Modern Agriculture Solutions</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .hero {
+      padding: 8rem 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4rem;
+      background: radial-gradient(circle at top right, #ECFDF5 0%, #FFFFFF 50%);
+    }
+    .hero-content {
+      flex: 1;
+      max-width: 600px;
+    }
+    .hero-content h1 {
+      font-size: 4rem;
+      color: var(--text-main);
+      margin-bottom: 1.5rem;
+      line-height: 1.1;
+    }
+    .hero-content h1 span {
+      color: var(--primary-color);
+    }
+    .hero-content p {
+      font-size: 1.25rem;
+      margin-bottom: 2.5rem;
+      color: var(--text-muted);
+    }
+    .hero-image {
+      flex: 1;
+      text-align: right;
+    }
+    .hero-image img {
+      max-width: 100%;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .section-title h2 { font-size: 2.5rem; }
+    
+    .process { padding: 6rem 5%; background-color: var(--bg-card); }
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 3rem;
+      text-align: center;
+    }
+    .step-card {
+      padding: 2rem;
+      border-radius: var(--radius-lg);
+      background-color: var(--bg-main);
+      border: 1px solid var(--border-color);
+      transition: var(--transition);
+    }
+    .step-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+    .step-icon {
+      width: 80px;
+      height: 80px;
+      background: #ECFDF5;
+      color: var(--primary-color);
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 1.5rem;
+    }
+    
+    .impact { padding: 6rem 5%; background-color: var(--primary-dark); color: white; text-align: center; }
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .impact-stat h3 { font-size: 3.5rem; color: var(--accent-color); margin-bottom: 0.5rem; }
+    .impact-stat p { color: #D1FAE5; font-size: 1.1rem; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <i class="fa-solid fa-leaf"></i>
+      IFFCO <span>Kisan Portal</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-btns" style="display: flex; gap: 1rem;">
+      <a href="login.html" class="btn btn-accent">Login</a>
+      <a href="register.html" class="btn btn-primary">Join Now</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Grow More with <span>Precision</span></h1>
+      <p>Data-driven soil insights and automated fertilizer recommendations tailored specifically for your land. Maximize yield while maintaining soil health.</p>
+      <div style="display: flex; gap: 1rem;">
+        <a href="register.html" class="btn btn-primary" style="padding: 0.8rem 2rem; font-size: 1.1rem;">Get Started</a>
+        <a href="about.html" class="btn btn-accent" style="padding: 0.8rem 2rem; font-size: 1.1rem;">Learn More</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Modern Agriculture">
+    </div>
+  </header>
+
+  <section class="process">
+    <div class="container">
+      <div class="section-title">
+        <h2>How It Works</h2>
+        <p>Three simple steps to better farm management.</p>
+      </div>
+      <div class="process-grid">
+        <div class="step-card">
+          <div class="step-icon"><i class="fa-solid fa-flask"></i></div>
+          <h3>1. Request Test</h3>
+          <p>Register your farm details and request a soil sample collection right from your dashboard.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-icon"><i class="fa-solid fa-microscope"></i></div>
+          <h3>2. Lab Analysis</h3>
+          <p>Our experts analyze your soil for essential macro and micro nutrients (N, P, K, pH).</p>
+        </div>
+        <div class="step-card">
+          <div class="step-icon"><i class="fa-solid fa-file-contract"></i></div>
+          <h3>3. Get Recommendations</h3>
+          <p>Receive a downloadable report with precise fertilizer dosages and suitable crop suggestions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="impact">
+    <div class="container">
+      <h2>Making a Real Impact</h2>
+      <p style="color: #D1FAE5; max-width: 600px; margin: 0 auto;">We are committed to empowering the agricultural community across the country.</p>
+      <div class="impact-grid">
+        <div class="impact-stat">
+          <h3>10K+</h3>
+          <p>Farmers Registered</p>
+        </div>
+        <div class="impact-stat">
+          <h3>25K+</h3>
+          <p>Soil Tests Conducted</p>
+        </div>
+        <div class="impact-stat">
+          <h3>15%</h3>
+          <p>Avg. Yield Increase</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <i class="fa-solid fa-leaf"></i> IFFCO <span>Kisan Portal</span>
+        </div>
+        <p>Empowering farmers through technology, scientific data, and sustainable agricultural practices.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Support</a></li>
+          <li><a href="register.html">Farmer Registration</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Soil Health Guide</a></li>
+          <li><a href="#">Fertilizer Calculator</a></li>
+          <li><a href="#">Crop Advisory</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 IFFCO Kisan Portal System. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

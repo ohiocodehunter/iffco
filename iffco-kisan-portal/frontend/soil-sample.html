@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request Soil Test - IFFCO</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="logo-area">
+        <h2 class="logo"><i class="fa-solid fa-leaf"></i> IFFCO</h2>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-left: 2rem;">Farmer Portal</p>
+      </div>
+      <nav class="nav-menu">
+        <a href="farmer-dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+        <a href="soil-sample.html" class="active"><i class="fa-solid fa-flask"></i> Request Test</a>
+      </nav>
+      <div class="logout-btn" id="logoutBtn">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="dashboard-header">
+        <div>
+          <h1>Request Soil Test</h1>
+          <p class="text-muted">Register a new soil sample for laboratory analysis.</p>
+        </div>
+      </header>
+
+      <div class="form-container">
+        <form id="soilSampleForm">
+          <div class="form-group">
+            <label>Sample ID (Auto-generated)</label>
+            <input type="text" id="sampleId" required readonly style="background-color: #E2E8F0;">
+          </div>
+          <div class="form-group">
+            <label>Soil Type</label>
+            <select id="soilType" required>
+              <option value="">Select Soil Type</option>
+              <option value="Alluvial">Alluvial Soil</option>
+              <option value="Black">Black Soil</option>
+              <option value="Red">Red Soil</option>
+              <option value="Laterite">Laterite Soil</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Collection Date</label>
+            <input type="date" id="collectionDate" required>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>Initial Moisture (%)</label>
+              <input type="number" id="moisture" step="0.1" required>
+            </div>
+          </div>
+          
+          <p class="text-muted" style="font-size:0.85rem; margin-bottom:1.5rem; background: #FEF3C7; color: #B45309 !important; padding: 1rem; border-radius: var(--radius-md);">
+            <i class="fa-solid fa-circle-info"></i> Leave lab values as 0. Our laboratory experts will update the macro and micro nutrient results after analysis.
+          </p>
+          
+          <div class="form-row" style="display:none;">
+            <input type="number" id="pH" value="0">
+            <input type="number" id="nitrogen" value="0">
+            <input type="number" id="phosphorus" value="0">
+            <input type="number" id="potassium" value="0">
+            <input type="number" id="organicCarbon" value="0">
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.8rem;">
+            <span class="btn-text">Submit Request</span>
+            <span class="spinner" style="display:none;"></span>
+          </button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/soil.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      checkAuth('farmer');
+      // Auto generate sample ID
+      document.getElementById('sampleId').value = 'SMPL-' + Math.floor(Math.random() * 1000000);
+      document.getElementById('collectionDate').valueAsDate = new Date();
+    });
+  </script>
+</body>
+</html>

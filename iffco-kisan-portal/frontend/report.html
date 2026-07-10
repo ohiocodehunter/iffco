@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soil Test Report - IFFCO</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- jsPDF Library for PDF Generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+  <style>
+    .report-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 3rem;
+      box-shadow: var(--shadow-lg);
+      margin: 2rem auto;
+      max-width: 850px;
+    }
+    .report-header {
+      text-align: center;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 2rem;
+      margin-bottom: 2rem;
+    }
+    .report-header h1 {
+      color: var(--primary-dark);
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      background: var(--bg-main);
+      padding: 1.5rem;
+      border-radius: var(--radius-md);
+      margin-bottom: 2.5rem;
+    }
+    .info-grid p {
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+    }
+    .info-grid p strong {
+      color: var(--text-muted);
+      display: inline-block;
+      width: 100px;
+    }
+  </style>
+</head>
+<body style="background-color: var(--bg-main);">
+  <nav class="navbar" style="position: static; padding: 1rem 5%;">
+    <div class="logo">
+      <i class="fa-solid fa-leaf"></i> IFFCO
+    </div>
+    <div class="nav-btns">
+      <button class="btn btn-accent" onclick="window.history.back()">Back to Dashboard</button>
+      <button class="btn btn-primary" onclick="downloadPDF()"><i class="fa-solid fa-file-pdf"></i> Download PDF</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="report-card" id="reportContent">
+      <div class="report-header">
+        <h1>SOIL TEST REPORT & ADVISORY</h1>
+        <p class="text-muted">IFFCO Kisan Portal System - Scientific Analysis</p>
+      </div>
+
+      <!-- Farmer Details -->
+      <div class="info-grid">
+        <div>
+          <p><strong>Name:</strong> <span id="r-name">--</span></p>
+          <p><strong>Mobile:</strong> <span id="r-mobile">--</span></p>
+          <p><strong>District:</strong> <span id="r-district">--</span></p>
+        </div>
+        <div>
+          <p><strong>Sample ID:</strong> <span id="r-sampleId" style="font-weight: 600; color: var(--primary-dark)">--</span></p>
+          <p><strong>Tested On:</strong> <span id="r-date">--</span></p>
+          <p><strong>Soil Type:</strong> <span id="r-soilType">--</span></p>
+        </div>
+      </div>
+
+      <!-- Lab Results -->
+      <div class="report-section" style="border: none; box-shadow: none; padding: 0;">
+        <h3 style="border: none; color: var(--text-main);"><i class="fa-solid fa-flask"></i> Laboratory Analysis</h3>
+        <div class="table-container" style="box-shadow: none; border: 1px solid var(--border-color);">
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Analyzed Value</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="r-resultsTable">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Recommendations -->
+      <div class="report-section" style="border: none; box-shadow: none; padding: 0; margin-top: 3rem;">
+        <h3 style="border: none; color: var(--text-main);"><i class="fa-solid fa-lightbulb"></i> Expert Recommendations</h3>
+        
+        <div style="background: #ECFDF5; border: 1px solid #A7F3D0; padding: 1.5rem; border-radius: var(--radius-md); margin-bottom: 1.5rem;">
+          <h4 style="color: var(--primary-dark); margin-bottom: 1rem;"><i class="fa-solid fa-sack-dollar"></i> Required Fertilizers</h4>
+          <ul id="r-fertilizers" style="list-style: none; margin-left: 0;">
+            <!-- Populated by JS -->
+          </ul>
+        </div>
+        
+        <div style="background: #FEF3C7; border: 1px solid #FDE68A; padding: 1.5rem; border-radius: var(--radius-md);">
+          <h4 style="color: #B45309; margin-bottom: 1rem;"><i class="fa-solid fa-seedling"></i> Suitable Crops</h4>
+          <ul id="r-crops" style="list-style: none; margin-left: 0;">
+            <!-- Populated by JS -->
+          </ul>
+        </div>
+      </div>
+      
+      <div class="text-center mt-3" style="color: var(--text-light); font-size: 0.85rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+        <p>This is a computer-generated report based on standard agronomic practices.</p>
+        <p>IFFCO Kisan Portal System &copy; 2026</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/recommendation.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const recId = urlParams.get('id');
+      if(recId) {
+        loadRecommendation(recId);
+      } else {
+        showToast('No report ID provided', 'error');
+      }
+    });
+  </script>
+</body>
+</html>

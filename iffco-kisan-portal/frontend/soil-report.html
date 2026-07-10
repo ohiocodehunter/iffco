@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enter Lab Results - IFFCO Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="logo-area">
+        <h2 class="logo"><i class="fa-solid fa-leaf"></i> IFFCO</h2>
+        <p style="font-size:0.8rem; color:var(--danger); margin-left: 2rem;">Admin Portal</p>
+      </div>
+      <nav class="nav-menu">
+        <a href="admin-dashboard.html"><i class="fa-solid fa-chart-pie"></i> Overview</a>
+        <a href="soil-report.html" class="active"><i class="fa-solid fa-file-signature"></i> Enter Lab Results</a>
+      </nav>
+      <div class="logout-btn" id="logoutBtn">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="dashboard-header">
+        <div>
+          <h1>Enter Lab Results</h1>
+          <p class="text-muted">Input lab test data to automatically generate recommendations.</p>
+        </div>
+      </header>
+
+      <div class="form-container large">
+        <form id="labResultForm">
+          <div class="form-group">
+            <label>Select Pending Sample</label>
+            <select id="sampleSelect" required>
+              <option value="">Loading pending samples...</option>
+            </select>
+          </div>
+          
+          <div class="report-section" style="padding: 1.5rem; margin-top: 1rem;">
+            <h3 style="border: none; color: var(--primary-color);"><i class="fa-solid fa-flask-vial"></i> Macro Nutrients (kg/ha)</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Nitrogen (N)</label>
+                <input type="number" id="nitrogen" step="0.1" required>
+              </div>
+              <div class="form-group">
+                <label>Phosphorus (P)</label>
+                <input type="number" id="phosphorus" step="0.1" required>
+              </div>
+              <div class="form-group">
+                <label>Potassium (K)</label>
+                <input type="number" id="potassium" step="0.1" required>
+              </div>
+            </div>
+          </div>
+
+          <div class="report-section" style="padding: 1.5rem;">
+            <h3 style="border: none; color: var(--primary-color);"><i class="fa-solid fa-microscope"></i> Micro Nutrients & Properties</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label>pH Level</label>
+                <input type="number" id="pH" step="0.1" required>
+              </div>
+              <div class="form-group">
+                <label>Zinc (Zn) ppm</label>
+                <input type="number" id="zinc" step="0.01" required>
+              </div>
+              <div class="form-group">
+                <label>Iron (Fe) ppm</label>
+                <input type="number" id="iron" step="0.01" required>
+              </div>
+              <div class="form-group">
+                <label>Copper (Cu) ppm</label>
+                <input type="number" id="copper" step="0.01" required>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
+            Generate Report & Recommendation
+          </button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/report.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      checkAuth('admin');
+      loadPendingSamplesForSelect();
+    });
+  </script>
+</body>
+</html>
