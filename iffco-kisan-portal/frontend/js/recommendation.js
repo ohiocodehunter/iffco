@@ -55,7 +55,7 @@ const downloadPDF = () => {
   // Header
   doc.setFontSize(22);
   doc.setTextColor(46, 125, 50); // Primary Green
-  doc.text("IFFCO Kisan Portal", 105, 20, null, null, "center");
+  doc.text("CHIPCO Kisan Portal", 105, 20, null, null, "center");
   
   doc.setFontSize(14);
   doc.setTextColor(100, 100, 100);

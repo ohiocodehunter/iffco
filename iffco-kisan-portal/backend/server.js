@@ -31,7 +31,7 @@ app.use('/api/recommendations', recommendations);
 
 // Basic route
 app.get('/', (req, res) => {
-  res.send('IFFCO Kisan Portal API is running...');
+  res.send('CHIPCO Kisan Portal API is running...');
 });
 
 const PORT = process.env.PORT || 5000;

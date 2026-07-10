@@ -1,4 +1,4 @@
-# IFFCO Kisan Portal System
+# CHIPCO Kisan Portal System
 
 A full-stack web application designed for Farmers to manage their profiles, request soil tests, and receive automated fertilizer and crop recommendations based on lab reports. Built as an internship project.
 
@@ -31,8 +31,8 @@ A full-stack web application designed for Farmers to manage their profiles, requ
 3. Create a `.env` file in the `backend` folder (you can copy from `.env.example`) and set your MongoDB URI:
    ```env
    PORT=5000
-   MONGO_URI=mongodb://127.0.0.1:27017/iffco-kisan
-   JWT_SECRET=supersecretjwtkey_for_iffco_portal
+   MONGO_URI=mongodb://127.0.0.1:27017/chipco-kisan
+   JWT_SECRET=supersecretjwtkey_for_chipco_portal
    ```
 4. Start the server:
    ```bash
@@ -48,7 +48,7 @@ A full-stack web application designed for Farmers to manage their profiles, requ
 ### 3. How to create an Admin User
 1. Register a new user via the Frontend UI (`register.html`).
 2. Open your MongoDB GUI (like MongoDB Compass) or Mongo shell.
-3. Connect to your database (`iffco-kisan`).
+3. Connect to your database (`chipco-kisan`).
 4. Find the newly registered user in the `users` collection.
 5. Change their `role` field from `"farmer"` to `"admin"`.
 6. Log in with that mobile number on the frontend, and you will be redirected to the Admin Dashboard.
